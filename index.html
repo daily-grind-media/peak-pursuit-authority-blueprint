@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Podcast Authority Blueprint — Christian Bautista / Peak Pursuit Company</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;500;600&family=Barlow:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#080808;
+    --card:#111111;
+    --border:#1E1E1E;
+    --border-mid:#2A2A2A;
+    --copper:#BB725A;
+    --copper-light:#D4937D;
+    --copper-dark:#8A4F3B;
+    --white:#F5F3F0;
+    --muted:#777777;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--black);
+    color:var(--white);
+    font-family:'Barlow',sans-serif;
+    font-weight:300;
+    line-height:1.7;
+    overflow-x:hidden;
+    position:relative;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- Grain texture ---------- */
+  .grain{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:9999;
+    opacity:0.04;
+    mix-blend-mode:overlay;
+  }
+
+  /* ---------- Layout ---------- */
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 clamp(20px,5vw,64px);
+  }
+
+  section{
+    padding:clamp(56px,9vw,120px) 0;
+    position:relative;
+  }
+
+  /* ---------- Typography ---------- */
+  h1,h2,h3,.bebas{
+    font-family:'Bebas Neue',sans-serif;
+    font-weight:400;
+    letter-spacing:0.02em;
+    line-height:0.98;
+  }
+
+  .eyebrow{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:500;
+    text-transform:uppercase;
+    letter-spacing:0.42em;
+    font-size:clamp(0.62rem,1.3vw,0.74rem);
+    color:var(--copper);
+    margin-bottom:clamp(18px,3vw,28px);
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:32px;
+    height:1px;
+    background:var(--copper);
+    display:inline-block;
+  }
+
+  .sec-num{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:300;
+    letter-spacing:0.4em;
+    color:var(--copper-dark);
+    font-size:0.7rem;
+    text-transform:uppercase;
+  }
+
+  h2.section-title{
+    font-size:clamp(2.4rem,7vw,4.6rem);
+    color:var(--white);
+    margin-bottom:clamp(28px,4vw,48px);
+    text-transform:uppercase;
+  }
+
+  .lead{
+    font-family:'Barlow',sans-serif;
+    font-weight:300;
+    font-size:clamp(1rem,2vw,1.18rem);
+    color:#cfccc6;
+    max-width:64ch;
+  }
+
+  p{font-weight:300;color:#bdbab4;}
+  p strong{color:var(--white);font-weight:500;}
+
+  .serif{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-weight:300;
+    color:var(--copper-light);
+  }
+
+  /* ---------- Copper divider ---------- */
+  .divider{
+    height:1px;
+    background:linear-gradient(90deg,transparent,var(--copper-dark) 18%,var(--copper) 50%,var(--copper-dark) 82%,transparent);
+    border:none;
+    margin:0 auto;
+    width:100%;
+    opacity:0.55;
+  }
+  .divider-block{padding:0;}
+  .divider-block .wrap{padding-top:0;padding-bottom:0;}
+
+  /* ---------- Reveal animation ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in{opacity:1;transform:none;}
+
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+    .lockup-mark span{animation:none !important;}
+  }
+
+  /* ================= HEADER ================= */
+  header.hero{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding-top:clamp(36px,6vw,56px);
+    padding-bottom:clamp(36px,6vw,56px);
+    position:relative;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute;
+    bottom:0;left:0;right:0;height:40%;
+    background:radial-gradient(ellipse at 30% 100%,rgba(187,114,90,0.10),transparent 70%);
+    pointer-events:none;
+  }
+
+  /* Brand lockup */
+  .lockup{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    z-index:2;
+  }
+  .lockup-mark{
+    display:flex;
+    gap:3px;
+    align-items:flex-end;
+    height:26px;
+  }
+  .lockup-mark span{
+    display:block;
+    width:3px;
+    background:var(--copper);
+    border-radius:1px;
+    animation:grind 2.2s ease-in-out infinite;
+  }
+  .lockup-mark span:nth-child(1){height:40%;animation-delay:0s;}
+  .lockup-mark span:nth-child(2){height:75%;animation-delay:.2s;}
+  .lockup-mark span:nth-child(3){height:55%;animation-delay:.4s;}
+  .lockup-mark span:nth-child(4){height:100%;animation-delay:.6s;}
+  @keyframes grind{
+    0%,100%{transform:scaleY(1);opacity:0.85;}
+    50%{transform:scaleY(0.45);opacity:1;}
+  }
+  .lockup-name{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.34em;
+    font-size:0.82rem;
+    color:var(--white);
+  }
+
+  .hero-body{z-index:2;}
+  .hero-client{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:400;
+    letter-spacing:0.34em;
+    text-transform:uppercase;
+    color:var(--copper);
+    font-size:clamp(0.8rem,2vw,1rem);
+    margin-bottom:clamp(20px,3vw,30px);
+  }
+  .hero-title{
+    font-size:clamp(3.4rem,13vw,9.5rem);
+    text-transform:uppercase;
+    color:var(--white);
+    line-height:0.86;
+  }
+  .hero-title .row2{color:var(--copper);display:block;}
+  .hero-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:clamp(16px,3vw,42px);
+    margin-top:clamp(30px,4vw,46px);
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    font-size:0.78rem;
+    color:var(--muted);
+  }
+  .hero-meta span strong{color:var(--white);font-weight:500;}
+
+  /* ================= STRATEGIC SNAPSHOT ================= */
+  .snapshot-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:clamp(14px,2vw,20px);
+    margin-top:clamp(36px,5vw,56px);
+  }
+  .snap-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:clamp(22px,3vw,30px);
+    position:relative;
+    overflow:hidden;
+  }
+  .snap-card::before{
+    content:"";
+    position:absolute;top:0;left:0;
+    width:34px;height:2px;background:var(--copper);
+  }
+  .snap-label{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.26em;
+    font-size:0.66rem;
+    color:var(--copper);
+    margin-bottom:14px;
+  }
+  .snap-value{
+    font-family:'Barlow',sans-serif;
+    font-weight:400;
+    color:var(--white);
+    font-size:0.98rem;
+    line-height:1.5;
+  }
+
+  /* ================= GENERIC CARDS ================= */
+  .card-grid{
+    display:grid;
+    gap:clamp(14px,2vw,22px);
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:clamp(26px,3.4vw,38px);
+    transition:border-color .5s ease,transform .5s ease;
+  }
+  .card:hover{border-color:var(--border-mid);transform:translateY(-3px);}
+  .card h3{
+    font-size:clamp(1.5rem,3vw,1.9rem);
+    color:var(--white);
+    margin-bottom:14px;
+    text-transform:uppercase;
+  }
+  .card .micro{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.24em;
+    font-size:0.64rem;
+    color:var(--copper);
+    margin-bottom:16px;
+  }
+  .card p{font-size:0.96rem;}
+
+  /* ================= POSITIONING STATEMENT ================= */
+  .statement{
+    border-left:2px solid var(--copper);
+    padding:clamp(28px,4vw,52px) clamp(24px,4vw,56px);
+    background:linear-gradient(100deg,rgba(187,114,90,0.06),transparent 60%);
+    margin:clamp(20px,3vw,28px) 0 clamp(40px,5vw,60px);
+  }
+  .statement p{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-weight:300;
+    font-size:clamp(1.5rem,4vw,2.5rem);
+    line-height:1.32;
+    color:var(--white);
+  }
+  .statement .accent{color:var(--copper-light);}
+
+  .twocol{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:clamp(20px,3vw,40px);
+    margin-top:clamp(20px,3vw,32px);
+  }
+  .block-label{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.28em;
+    font-size:0.72rem;
+    color:var(--copper);
+    margin-bottom:12px;
+    display:block;
+  }
+  .block-body{font-size:1rem;color:#c5c2bc;}
+
+  /* ================= NARRATIVE ARC ================= */
+  .arc{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:0;
+    position:relative;
+    margin-top:clamp(20px,3vw,30px);
+  }
+  .arc-stage{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:clamp(20px,3vw,40px);
+    padding:clamp(26px,3.5vw,40px) 0;
+    border-bottom:1px solid var(--border);
+    align-items:start;
+  }
+  .arc-stage:last-child{border-bottom:none;}
+  .arc-marker{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(2.4rem,6vw,4rem);
+    color:var(--copper-dark);
+    line-height:1;
+    min-width:clamp(80px,12vw,150px);
+  }
+  .arc-stage h3{
+    font-size:clamp(1.6rem,3.5vw,2.2rem);
+    color:var(--white);
+    margin-bottom:6px;
+    text-transform:uppercase;
+  }
+  .arc-feel{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    color:var(--copper-light);
+    font-size:1.15rem;
+    margin-bottom:16px;
+  }
+
+  /* ================= ACCORDION ================= */
+  .accordion{margin-top:clamp(20px,3vw,30px);}
+  .acc-item{
+    border:1px solid var(--border);
+    background:var(--card);
+    margin-bottom:12px;
+    overflow:hidden;
+  }
+  .acc-head{
+    width:100%;
+    background:none;
+    border:none;
+    color:var(--white);
+    text-align:left;
+    cursor:pointer;
+    padding:clamp(20px,3vw,28px) clamp(20px,3vw,32px);
+    display:flex;
+    align-items:center;
+    gap:clamp(16px,2.5vw,26px);
+    font-family:inherit;
+    transition:background .4s ease;
+  }
+  .acc-head:hover{background:#161616;}
+  .acc-num{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(1.4rem,3vw,1.9rem);
+    color:var(--copper);
+    line-height:1;
+    min-width:34px;
+  }
+  .acc-title{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:500;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:clamp(1rem,2.4vw,1.3rem);
+    flex:1;
+    color:var(--white);
+  }
+  .acc-icon{
+    width:22px;height:22px;
+    position:relative;flex-shrink:0;
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .acc-icon::before,.acc-icon::after{
+    content:"";position:absolute;background:var(--copper);
+    top:50%;left:50%;transform:translate(-50%,-50%);
+  }
+  .acc-icon::before{width:14px;height:1.5px;}
+  .acc-icon::after{width:1.5px;height:14px;transition:transform .45s ease;}
+  .acc-item.open .acc-icon{transform:rotate(180deg);}
+  .acc-item.open .acc-icon::after{transform:translate(-50%,-50%) scaleY(0);}
+  .acc-panel{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .55s cubic-bezier(.2,.7,.2,1);
+  }
+  .acc-inner{
+    padding:0 clamp(20px,3vw,32px) clamp(26px,3.4vw,34px) clamp(64px,8vw,92px);
+  }
+  .acc-block{margin-bottom:20px;}
+  .acc-block:last-child{margin-bottom:0;}
+  .acc-block .lbl{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.24em;
+    font-size:0.64rem;
+    color:var(--copper);
+    display:block;
+    margin-bottom:8px;
+  }
+  .acc-block p,.acc-block li{font-size:0.95rem;color:#bdbab4;}
+  .acc-block ul{list-style:none;}
+  .acc-block li{padding-left:18px;position:relative;margin-bottom:6px;}
+  .acc-block li::before{
+    content:"";position:absolute;left:0;top:11px;
+    width:6px;height:1px;background:var(--copper);
+  }
+  .acc-purpose{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    color:var(--copper-light);
+    font-size:1.1rem;
+  }
+  .q-primary{
+    color:var(--white);
+    font-weight:400;
+    font-size:1.02rem;
+    border-left:2px solid var(--copper-dark);
+    padding-left:16px;
+  }
+
+  /* ================= CLIP TARGETS ================= */
+  .clip-grid{
+    display:grid;
+    gap:clamp(14px,2vw,20px);
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    margin-top:clamp(20px,3vw,30px);
+  }
+  .clip-cat{
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:clamp(24px,3vw,32px);
+  }
+  .clip-cat h3{
+    font-size:clamp(1.3rem,2.6vw,1.6rem);
+    color:var(--white);
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .clip-cat .why{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    color:var(--copper-light);
+    font-size:0.98rem;
+    margin-bottom:18px;
+    display:block;
+  }
+  .clip-cat ul{list-style:none;}
+  .clip-cat li{
+    padding:8px 0;
+    border-top:1px solid var(--border);
+    font-size:0.92rem;
+    color:#bdbab4;
+    display:flex;
+    gap:10px;
+    align-items:baseline;
+  }
+  .clip-cat li::before{content:"›";color:var(--copper);font-weight:600;}
+
+  /* ================= CONTENT EXPANSION ================= */
+  .expansion-grid{
+    display:grid;
+    gap:10px;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    margin-top:clamp(20px,3vw,30px);
+  }
+  .exp-tile{
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:clamp(18px,2.5vw,24px);
+    transition:border-color .4s ease,background .4s ease;
+  }
+  .exp-tile:hover{border-color:var(--copper-dark);background:#151110;}
+  .exp-tile .n{
+    font-family:'Bebas Neue',sans-serif;
+    color:var(--copper);
+    font-size:1.1rem;
+    display:block;
+    margin-bottom:8px;
+  }
+  .exp-tile h4{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:500;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--white);
+    font-size:0.98rem;
+    margin-bottom:6px;
+  }
+  .exp-tile p{font-size:0.84rem;}
+
+  .priority-list{
+    margin-top:clamp(28px,4vw,40px);
+    counter-reset:pri;
+  }
+  .priority-list .pri{
+    display:flex;
+    gap:clamp(16px,2.5vw,28px);
+    align-items:center;
+    padding:clamp(16px,2.2vw,22px) 0;
+    border-bottom:1px solid var(--border);
+  }
+  .priority-list .pri:last-child{border-bottom:none;}
+  .pri-rank{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(1.8rem,4vw,2.6rem);
+    color:var(--copper-dark);
+    min-width:46px;
+  }
+  .pri-name{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:500;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    color:var(--white);
+    font-size:clamp(1rem,2.4vw,1.25rem);
+  }
+  .pri-desc{font-size:0.9rem;color:var(--muted);}
+
+  /* ================= FLYWHEEL ================= */
+  .flywheel-wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:clamp(28px,4vw,56px);
+    align-items:center;
+    margin-top:clamp(24px,3vw,36px);
+  }
+  .flywheel{
+    position:relative;
+    width:100%;
+    max-width:440px;
+    aspect-ratio:1;
+    margin:0 auto;
+  }
+  .flywheel svg{width:100%;height:100%;overflow:visible;}
+  .fw-hub{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    pointer-events:none;
+  }
+  .fw-hub .bebas{
+    font-size:clamp(1.6rem,4vw,2.4rem);
+    color:var(--white);
+    line-height:0.92;
+  }
+  .fw-hub .sub{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.3em;
+    font-size:0.6rem;
+    color:var(--copper);
+    margin-top:8px;
+  }
+  .fw-stages{
+    counter-reset:fw;
+    list-style:none;
+  }
+  .fw-stages li{
+    display:flex;
+    gap:18px;
+    align-items:baseline;
+    padding:clamp(12px,1.8vw,16px) 0;
+    border-bottom:1px solid var(--border);
+  }
+  .fw-stages li:last-child{border-bottom:none;}
+  .fw-stages li::before{
+    counter-increment:fw;
+    content:counter(fw,decimal-leading-zero);
+    font-family:'Barlow Condensed',sans-serif;
+    color:var(--copper);
+    letter-spacing:0.1em;
+    font-size:0.8rem;
+    min-width:28px;
+  }
+  .fw-stages strong{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:500;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--white);
+    font-size:1rem;
+  }
+  .fw-note{
+    margin-top:clamp(28px,4vw,44px);
+    max-width:70ch;
+  }
+  .fw-note .serif{font-size:clamp(1.2rem,3vw,1.7rem);line-height:1.4;}
+
+  /* ================= ROADMAP ================= */
+  .roadmap{margin-top:clamp(24px,3vw,36px);}
+  .rm-ep{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:clamp(20px,3vw,40px);
+    padding:clamp(24px,3.2vw,36px) 0;
+    border-top:1px solid var(--border);
+  }
+  .rm-ep:last-child{border-bottom:1px solid var(--border);}
+  .rm-num{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(2.6rem,7vw,5rem);
+    color:var(--copper-dark);
+    line-height:0.8;
+  }
+  .rm-num small{
+    display:block;
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.6rem;
+    letter-spacing:0.3em;
+    color:var(--muted);
+    margin-bottom:4px;
+  }
+  .rm-ep h3{
+    font-size:clamp(1.5rem,3.2vw,2.1rem);
+    color:var(--white);
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .rm-attrs{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:14px 28px;
+    margin-top:8px;
+  }
+  .rm-attr .lbl{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.22em;
+    font-size:0.6rem;
+    color:var(--copper);
+    display:block;
+    margin-bottom:4px;
+  }
+  .rm-attr p{font-size:0.92rem;}
+
+  /* ================= TITLE OPTIONS ================= */
+  .title-opts{
+    display:grid;
+    gap:14px;
+    margin-top:clamp(20px,3vw,28px);
+  }
+  .title-opt{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:clamp(16px,2.5vw,28px);
+    align-items:center;
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:clamp(20px,2.8vw,28px) clamp(22px,3vw,32px);
+    transition:border-color .4s ease;
+  }
+  .title-opt:hover{border-color:var(--copper-dark);}
+  .title-opt .opt-n{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(1.6rem,4vw,2.4rem);
+    color:var(--copper);
+  }
+  .title-opt .opt-t{
+    font-family:'Barlow',sans-serif;
+    font-weight:400;
+    color:var(--white);
+    font-size:clamp(1.05rem,2.4vw,1.35rem);
+    line-height:1.3;
+  }
+  .title-opt.lead-opt{border-color:var(--copper-dark);background:linear-gradient(100deg,rgba(187,114,90,0.07),transparent 70%);}
+  .title-opt.lead-opt .tag{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.2em;
+    font-size:0.58rem;
+    color:var(--copper-light);
+    display:block;
+    margin-top:6px;
+  }
+
+  /* ================= PREP / DELIVERABLES ================= */
+  .prep-grid,.deliv-grid{
+    display:grid;
+    gap:clamp(14px,2vw,20px);
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    margin-top:clamp(20px,3vw,30px);
+  }
+
+  /* ================= NEXT STEPS ================= */
+  .steps{
+    display:grid;
+    gap:clamp(14px,2vw,20px);
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    margin-top:clamp(24px,3vw,36px);
+  }
+  .step{
+    border:1px solid var(--border);
+    padding:clamp(26px,3.4vw,36px);
+    position:relative;
+  }
+  .step .s-n{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(2.6rem,6vw,3.6rem);
+    color:var(--copper-dark);
+    line-height:0.8;
+    margin-bottom:16px;
+    display:block;
+  }
+  .step h3{
+    font-size:1.5rem;
+    text-transform:uppercase;
+    color:var(--white);
+    margin-bottom:10px;
+  }
+
+  /* ================= FOOTER ================= */
+  footer{
+    padding:clamp(50px,7vw,80px) 0 clamp(40px,5vw,60px);
+    text-align:center;
+  }
+  .footer-mark{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(2.4rem,7vw,4.4rem);
+    color:var(--white);
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    margin-top:clamp(30px,4vw,46px);
+  }
+  .footer-tag{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    color:var(--copper-light);
+    font-size:clamp(1.1rem,3vw,1.5rem);
+    margin-top:10px;
+  }
+  .footer-meta{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.3em;
+    font-size:0.66rem;
+    color:var(--muted);
+    margin-top:24px;
+  }
+
+  /* ================= RESPONSIVE ================= */
+  @media(max-width:760px){
+    .flywheel-wrap{grid-template-columns:1fr;}
+    .flywheel{max-width:300px;order:2;}
+    .arc-stage{grid-template-columns:1fr;gap:8px;}
+    .arc-marker{min-width:auto;}
+    .rm-ep{grid-template-columns:1fr;gap:10px;}
+    .title-opt{grid-template-columns:1fr;gap:8px;}
+    .acc-inner{padding-left:clamp(20px,5vw,28px);}
+  }
+</style>
+</head>
+<body>
+
+<svg class="grain"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+
+<!-- ================= HEADER ================= -->
+<header class="hero">
+  <div class="wrap" style="width:100%;">
+    <div class="lockup">
+      <div class="lockup-mark"><span></span><span></span><span></span><span></span></div>
+      <div class="lockup-name">Daily Grind Media</div>
+    </div>
+  </div>
+
+  <div class="wrap hero-body" style="width:100%;">
+    <div class="hero-client">Christian Bautista &nbsp;/&nbsp; Peak Pursuit Company</div>
+    <h1 class="hero-title">Podcast<span class="row2">Authority<br>Blueprint</span></h1>
+    <div class="hero-meta">
+      <span><strong>Prepared by</strong> Daily Grind Media</span>
+      <span><strong>Engagement</strong> Episode One — Pre-Production</span>
+      <span><strong>Date</strong> June 17, 2026</span>
+    </div>
+  </div>
+</header>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- ================= EXECUTIVE SUMMARY ================= -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">01</span> Executive Summary</div>
+    <h2 class="section-title reveal">The Strategy<br>At A Glance</h2>
+    <div class="reveal">
+      <p class="lead" style="margin-bottom:22px;">You already have what almost no coach in this market has: a master's in kinesiology, a gold-standard certification, competitive proof across powerlifting and 50-mile ultramarathons, genuine rehab capability, and your own food-lover transformation. The problem isn't credibility. It's that the proof is still a footnote when it should be the headline — and the lane you can own isn't yet claimed out loud.</p>
+      <p class="lead" style="margin-bottom:22px;">The market is loud with "women over 40" content, but almost all of it talks to beginners or sells motivation. Your audience is different. She is accomplished, consistent, and quietly frustrated — she lifts, does cardio, eats what she believes is clean, and the scale won't move. The single most repeated phrase in this space is some version of <span class="serif">"I'm doing everything right and I'm still stuck."</span> No one is answering her with a diagnosis.</p>
+      <p class="lead" style="margin-bottom:22px;">This podcast positions you as <strong>the diagnostician</strong> — the coach who finds the one broken pillar (intensity, movement, nutrition, or recovery) and fixes it so the work she's already doing finally translates. Episode One is built to do the heaviest authority lifting on day one: name her exact frustration, prove it isn't her fault, and make the fix feel both expert and reachable.</p>
+      <p class="lead">This document is not a podcast outline. It is the blueprint for an authority engine. One recording session becomes a content ecosystem — reels, articles, emails, lead magnets, ad creative — all reinforcing a single, ownable position in a crowded market.</p>
+    </div>
+
+    <div class="eyebrow reveal" style="margin-top:clamp(48px,6vw,72px);"><span class="sec-num">▸</span> Strategic Snapshot</div>
+    <div class="snapshot-grid">
+      <div class="snap-card reveal"><div class="snap-label">Primary Objective</div><div class="snap-value">Establish Christian as the premium diagnostic coach for experienced, stuck women 45–65.</div></div>
+      <div class="snap-card reveal"><div class="snap-label">Desired Outcome</div><div class="snap-value">A repeatable authority asset that generates qualified, long-term (12–24 month) clients.</div></div>
+      <div class="snap-card reveal"><div class="snap-label">Target Audience</div><div class="snap-value">Accomplished coastal San Diego women, already consistent, plateaued and frustrated.</div></div>
+      <div class="snap-card reveal"><div class="snap-label">Core Message</div><div class="snap-value">You're not lazy or too old — a specific, fixable gap is stopping your progress.</div></div>
+      <div class="snap-card reveal"><div class="snap-label">Success Metric</div><div class="snap-value">Diagnostic-call bookings from the right client, plus a full multi-format content library per episode.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- ================= AUTHORITY POSITIONING ================= -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">02</span> Authority Positioning</div>
+    <h2 class="section-title reveal">The Space<br>You Own</h2>
+
+    <div class="statement reveal">
+      <p>Christian Bautista helps <span class="accent">accomplished women over 45 who are already doing the work</span> — lifting, doing cardio, eating clean — but have stalled, by diagnosing the one broken pillar stopping their progress and fixing it with master's-level precision and a nutrition approach that <span class="accent">still lets them enjoy food and real life.</span></p>
+    </div>
+
+    <div class="twocol reveal">
+      <div>
+        <span class="block-label">Core Message</span>
+        <p class="block-body">You're not lazy and you're not too old. Your training stimulus and nutrition just need to be diagnosed and refined so the work you're already doing finally translates.</p>
+      </div>
+      <div>
+        <span class="block-label">Unique Perspective</span>
+        <p class="block-body">Consistency isn't the same as effective stimulus. Hitting your reps, logging workouts, and eating "clean" can all be true while the one variable that drives change is quietly broken.</p>
+      </div>
+      <div>
+        <span class="block-label">Authority Advantage</span>
+        <p class="block-body">Master's in kinesiology, gold-standard certification, powerlifting and 50-mile ultramarathon proof, rehab capability, and a personal food-lover transformation — a combination no local competitor can match.</p>
+      </div>
+      <div>
+        <span class="block-label">Differentiation</span>
+        <p class="block-body">Rehab clinics own pain but not physique. Science voices educate but don't implement. "Women over 40" creators speak to beginners. Christian uniquely bridges pain-free movement and enjoyable body recomposition for the experienced client.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- ================= AUDIENCE BREAKDOWN ================= -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">03</span> Audience Breakdown</div>
+    <h2 class="section-title reveal">Who We're<br>Speaking To</h2>
+    <div class="card-grid">
+      <div class="card reveal"><div class="micro">Who They Are</div><h3>The Doer</h3><p>Women 45–65 in Del Mar, Point Loma and affluent coastal San Diego. Established, financially secure, often empty-nest. Comfortable with $175–200 sessions. Already training and eating with discipline.</p></div>
+      <div class="card reveal"><div class="micro">What They Want</div><h3>Their Body Back</h3><p>To drop 25+ lbs, slim the midsection, fit into old favorite clothes, and feel <span class="serif">stronger and more mobile than in their youth</span> — without living on a treadmill.</p></div>
+      <div class="card reveal"><div class="micro">What They Fear</div><h3>Too Far Gone</h3><p>That aging into fragility is inevitable. That they've wasted years spinning their wheels. That maybe their body simply can't change anymore.</p></div>
+      <div class="card reveal"><div class="micro">What They Believe</div><h3>"I'm Doing It Right"</h3><p>That consistency should equal results — and they're confused and frustrated that it hasn't. They value real expertise over gimmicks and motivation.</p></div>
+      <div class="card reveal"><div class="micro">What They Need To Hear</div><h3>"It's Fixable"</h3><p>That their effort was never wasted — it was pointed at the wrong target. The problem is specific, identifiable, and correctable with the right diagnosis.</p></div>
+      <div class="card reveal"><div class="micro">Why This Podcast Matters</div><h3>The First Real Answer</h3><p>It's the first place she hears <em>why</em> it isn't working — explained by someone whose credentials make the diagnosis trustworthy and whose nutrition philosophy makes it livable.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- ================= PODCAST STRATEGY ================= -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">04</span> Podcast Strategy</div>
+    <h2 class="section-title reveal">The Strategic<br>Engine</h2>
+
+    <div class="twocol reveal" style="margin-bottom:clamp(36px,5vw,52px);">
+      <div>
+        <span class="block-label">Strategic Purpose</span>
+        <p class="block-body">To repeatedly prove Christian is not another menopause coach or generic trainer — he is the coach for women who already work hard and want that work to finally pay off. Every episode reinforces the diagnostic position.</p>
+      </div>
+      <div>
+        <span class="block-label">Why This Topic Is The Right Start</span>
+        <p class="block-body">The plateau-despite-effort is the single most urgent pain point and the highest-leverage content opportunity in the market. Leading here means the debut does the heaviest authority lifting possible.</p>
+      </div>
+      <div>
+        <span class="block-label">Long-Term Vision</span>
+        <p class="block-body">One authoritative personal brand feeding two engines: the premium local practice (Del Mar / Point Loma, lifelong clients) and the scalable online platform targeting $50K–100K MRR.</p>
+      </div>
+      <div>
+        <span class="block-label">Authority Objectives</span>
+        <p class="block-body">Foreground the credentials. Name and own the "experienced but stuck" niche out loud. Package the four-pillar diagnosis into a recognizable, repeatable method.</p>
+      </div>
+    </div>
+
+    <div class="eyebrow reveal"><span class="sec-num">▸</span> The Eight Content Pillars</div>
+    <div class="card-grid">
+      <div class="card reveal"><div class="micro">Pillar 01</div><h3>The Diagnosis</h3><p>Position Christian as the one who finds the cause instead of prescribing more. The market's most repeated frustration — and an open gap.</p></div>
+      <div class="card reveal"><div class="micro">Pillar 02</div><h3>Intensity & Stimulus</h3><p>Physique change is driven by effort quality, not gym time logged. The niche says "lift weights" but rarely explains proximity to failure.</p></div>
+      <div class="card reveal"><div class="micro">Pillar 03</div><h3>Pain-Free Recompositon</h3><p>Rehab and physique change in one premium system — the combined position no competitor occupies.</p></div>
+      <div class="card reveal"><div class="micro">Pillar 04</div><h3>Food Freedom</h3><p>Lean living that still tastes good. Hard differentiation from restrictive-diet voices, matched to his strongest personal story.</p></div>
+      <div class="card reveal"><div class="micro">Pillar 05</div><h3>Practical Nutrition</h3><p>Protein and calories, simplified — capturing the highest-volume search demand reframed for the experienced client.</p></div>
+      <div class="card reveal"><div class="micro">Pillar 06</div><h3>Stronger With Age</h3><p>The deepest desire of the demographic. Owns the implementation lane the science voices leave open.</p></div>
+      <div class="card reveal"><div class="micro">Pillar 07</div><h3>Recovery & Stress</h3><p>The pillar everyone skips. Sophisticated content that flatters an experienced audience and separates him from rep-counters.</p></div>
+      <div class="card reveal"><div class="micro">Pillar 08</div><h3>Proof & Method</h3><p>Documented transformations and a named system — turning authority into trust and trust into ownable IP.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- ================= NARRATIVE ARC ================= -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">05</span> Episode Narrative Arc</div>
+    <h2 class="section-title reveal">The Emotional<br>Journey</h2>
+    <div class="arc">
+      <div class="arc-stage reveal">
+        <div class="arc-marker">Begin</div>
+        <div>
+          <h3>Frustrated &amp; Quietly Defeated</h3>
+          <div class="arc-feel">She should feel seen — "this is exactly me."</div>
+          <p>She lifts, does cardio, eats what she believes is clean, and nothing moves. She's starting to wonder if it's hormones, age, or a personal failing — and she's afraid this is just what her body is now. The episode opens by naming that frustration precisely, in her own words.</p>
+        </div>
+      </div>
+      <div class="arc-stage reveal">
+        <div class="arc-marker">Shift</div>
+        <div>
+          <h3>The Turning Point</h3>
+          <div class="arc-feel">She should feel relief — "it was never me."</div>
+          <p>Consistency isn't the same as effective stimulus. Hitting reps, logging workouts, eating "clean" can all be true while the one variable that drives change — intensity, movement quality, real intake, or recovery — is quietly broken. The problem was never her. It was an undiagnosed gap nobody ever checked.</p>
+        </div>
+      </div>
+      <div class="arc-stage reveal">
+        <div class="arc-marker">End</div>
+        <div>
+          <h3>Renewed Agency &amp; Hope</h3>
+          <div class="arc-feel">She should feel curious and capable — "I want to know which one is mine."</div>
+          <p>She leaves understanding that her hard work was never wasted — it was just pointed at the wrong target — and that a precise diagnosis can make it finally translate. Hopeful, validated, and ready to take the next step toward finding her broken pillar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- ================= EPISODE BLUEPRINT ================= -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">06</span> Episode Blueprint</div>
+    <h2 class="section-title reveal">Episode One</h2>
+
+    <div class="eyebrow reveal"><span class="sec-num">▸</span> Three Title Options</div>
+    <div class="title-opts">
+      <div class="title-opt lead-opt reveal"><div class="opt-n">01</div><div><div class="opt-t">Doing Everything Right and Still Stuck: Why Your Hard Work Isn't Showing Up</div><span class="tag">Recommended — warmth + audience language</span></div></div>
+      <div class="title-opt reveal"><div class="opt-n">02</div><div class="opt-t">You're Not Lazy — Your Training Is Wrong: The Real Reason Women Over 45 Plateau</div></div>
+      <div class="title-opt reveal"><div class="opt-n">03</div><div class="opt-t">Why Lifting Weights Stopped Working (And the 4 Things That Actually Fix It)</div></div>
+    </div>
+
+    <div class="twocol reveal" style="margin-top:clamp(40px,5vw,56px);">
+      <div>
+        <span class="block-label">Episode Objective</span>
+        <p class="block-body">Establish Christian as the diagnostician who finds <em>why</em> the work isn't translating. Shift the belief from "I'm failing / it's too late" to "the problem is identifiable and fixable." Foreground credentials, then drive to the Plateau Diagnostic.</p>
+      </div>
+      <div>
+        <span class="block-label">Core Message</span>
+        <p class="block-body">If you're already working hard and still stuck, the problem isn't your effort or your age — it's a specific, fixable gap in your intensity, movement, nutrition, or recovery. Once diagnosed, the work finally pays off.</p>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:clamp(36px,4vw,48px);">
+      <span class="block-label">Strategic Talking Points</span>
+      <div class="card-grid" style="margin-top:18px;">
+        <div class="card"><p>Consistency ≠ effective stimulus — why "doing everything right" is a symptom, not a strategy.</p></div>
+        <div class="card"><p>The four pillars: intensity, movement, nutrition, recovery — and how to spot which one is broken.</p></div>
+        <div class="card"><p>The credentials that make the diagnosis trustworthy — and the food-lover story that makes it human.</p></div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:clamp(48px,6vw,64px);background:var(--card);border:1px solid var(--border);padding:clamp(28px,4vw,48px);">
+      <div class="eyebrow" style="margin-bottom:18px;"><span class="sec-num">★</span> Why This Episode Matters</div>
+      <div class="twocol" style="margin-top:0;">
+        <div><span class="block-label">Why It's The Ideal First Episode</span><p class="block-body">It names the audience's deepest, most urgent frustration on day one and answers it with a position no one else holds — instant relevance, instant differentiation.</p></div>
+        <div><span class="block-label">Why It Creates Trust</span><p class="block-body">It validates her effort before correcting her approach. She feels understood first, taught second — the order that builds belief with an accomplished audience.</p></div>
+        <div><span class="block-label">Why It Establishes Authority</span><p class="block-body">The four-pillar diagnosis plus elite credentials proves depth no rep-counting trainer or broad menopause creator can match.</p></div>
+        <div><span class="block-label">How Future Episodes Build From It</span><p class="block-body">Each pillar introduced here becomes its own future episode — Episode One is the map, and the series is the territory.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- ================= CONVERSATION FRAMEWORK ================= -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">07</span> Conversation Framework</div>
+    <h2 class="section-title reveal">The DGM<br>Story Framework</h2>
+    <p class="lead reveal" style="margin-bottom:8px;">This is built for storytelling first, information second. Each segment is engineered to surface a clip, an emotion, or a proof point — not just an answer. Tap any section to expand.</p>
+
+    <div class="accordion reveal" id="accordion">
+
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-num">01</span><span class="acc-title">The Hook — Who You Help</span><span class="acc-icon"></span></button>
+        <div class="acc-panel"><div class="acc-inner">
+          <div class="acc-block"><span class="lbl">Purpose</span><p class="acc-purpose">Open inside the listener's exact frustration so she recognizes herself in the first ninety seconds.</p></div>
+          <div class="acc-block"><span class="lbl">Primary Question</span><p class="q-primary">"Before we get into any of the science — who's the woman sitting across from you when she finally walks in your door? What's she already tried?"</p></div>
+          <div class="acc-block"><span class="lbl">Follow-Up Questions</span><ul><li>What does she say in that first conversation — the exact words she uses about being stuck?</li><li>What does she believe is wrong with <em>her</em> when she shows up?</li></ul></div>
+          <div class="acc-block"><span class="lbl">Story Opportunities</span><ul><li>The composite "I'm doing everything right" client — consistent, accomplished, frustrated, not lazy.</li></ul></div>
+          <div class="acc-block"><span class="lbl">Clip Opportunities</span><ul><li>"She's not lazy — she's doing everything she was told to do."</li></ul></div>
+          <div class="acc-block"><span class="lbl">Producer Notes</span><p>Keep him in plain language here. Resist the urge to jump to solutions — this segment is about recognition, not the fix.</p></div>
+        </div></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-num">02</span><span class="acc-title">The Origin Story</span><span class="acc-icon"></span></button>
+        <div class="acc-panel"><div class="acc-inner">
+          <div class="acc-block"><span class="lbl">Purpose</span><p class="acc-purpose">Establish elite credibility and humanize it with the personal food-lover transformation.</p></div>
+          <div class="acc-block"><span class="lbl">Primary Question</span><p class="q-primary">"You've got a master's in kinesiology, you've competed in powerlifting, you've run 50-mile ultramarathons. How did a guy who loved food and getting a pump end up obsessed with how the body actually changes?"</p></div>
+          <div class="acc-block"><span class="lbl">Follow-Up Questions</span><ul><li>Was there a moment you realized the standard advice was incomplete?</li><li>How did your own struggle with food and not seeing results shape how you coach now?</li></ul></div>
+          <div class="acc-block"><span class="lbl">Story Opportunities</span><ul><li>Eating whatever he wanted, training hard, getting nowhere — until he fixed nutrition.</li></ul></div>
+          <div class="acc-block"><span class="lbl">Clip Opportunities</span><ul><li>"I'm living proof you can get lean without giving up the food you love."</li></ul></div>
+          <div class="acc-block"><span class="lbl">Producer Notes</span><p>Chase the credentials early, then get out of the way. Establish authority, then return to warmth — don't let it become a résumé.</p></div>
+        </div></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-num">03</span><span class="acc-title">The Breaking Point — Biggest Client Problems</span><span class="acc-icon"></span></button>
+        <div class="acc-panel"><div class="acc-inner">
+          <div class="acc-block"><span class="lbl">Purpose</span><p class="acc-purpose">Name the plateau precisely and reveal the four places it actually breaks.</p></div>
+          <div class="acc-block"><span class="lbl">Primary Question</span><p class="q-primary">"When someone's been stuck for months despite training hard — what's actually going wrong? Because they think they're doing it right."</p></div>
+          <div class="acc-block"><span class="lbl">Follow-Up Questions</span><ul><li>Walk me through the four places it breaks — intensity, movement, nutrition, recovery.</li><li>Which one surprises clients the most when you point it out?</li></ul></div>
+          <div class="acc-block"><span class="lbl">Story Opportunities</span><ul><li>A client sure she was in a deficit who wasn't — or one who "trained hard" but never near failure.</li></ul></div>
+          <div class="acc-block"><span class="lbl">Clip Opportunities</span><ul><li>"Most people aren't training too little — they're chasing reps instead of effort."</li></ul></div>
+          <div class="acc-block"><span class="lbl">Producer Notes</span><p>This is the spine of the episode. Make sure all four pillars land clearly and in order — they become the future episode map.</p></div>
+        </div></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-num">04</span><span class="acc-title">The Turning Point — Coaching Philosophy</span><span class="acc-icon"></span></button>
+        <div class="acc-panel"><div class="acc-inner">
+          <div class="acc-block"><span class="lbl">Purpose</span><p class="acc-purpose">Deliver the perspective shift: tension and tempo over ego lifting.</p></div>
+          <div class="acc-block"><span class="lbl">Primary Question</span><p class="q-primary">"There's a lot of 'just lift heavy' advice out there. You see it differently. What actually builds the body these women want?"</p></div>
+          <div class="acc-block"><span class="lbl">Follow-Up Questions</span><ul><li>Why is tension and tempo more important than the weight on the bar?</li><li>Where does meeting someone where they are end and pushing them begin?</li></ul></div>
+          <div class="acc-block"><span class="lbl">Story Opportunities</span><ul><li>The "meet you where you are, then expand what's possible" philosophy in action.</li></ul></div>
+          <div class="acc-block"><span class="lbl">Clip Opportunities</span><ul><li>"Getting strong is fun — but it's not the most efficient way to get the body you want. Tension is."</li></ul></div>
+          <div class="acc-block"><span class="lbl">Producer Notes</span><p>This is a contrarian beat — let him be bold, but frame it as "you were never told this," not "you've been doing it wrong."</p></div>
+        </div></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-num">05</span><span class="acc-title">The Lessons Learned — Myths &amp; Mistakes</span><span class="acc-icon"></span></button>
+        <div class="acc-panel"><div class="acc-inner">
+          <div class="acc-block"><span class="lbl">Purpose</span><p class="acc-purpose">Bust the beliefs keeping her stuck and differentiate from restrictive-diet voices.</p></div>
+          <div class="acc-block"><span class="lbl">Primary Question</span><p class="q-primary">"What's the biggest lie this audience has been sold about losing weight after 45?"</p></div>
+          <div class="acc-block"><span class="lbl">Follow-Up Questions</span><ul><li>What mistake do even good trainers make with these clients?</li><li>The one about healthy food tasting bad — where does that fall apart?</li></ul></div>
+          <div class="acc-block"><span class="lbl">Story Opportunities</span><ul><li>The "healthy food has no flavor" myth and the trainer mistake of going too heavy with no tempo.</li></ul></div>
+          <div class="acc-block"><span class="lbl">Clip Opportunities</span><ul><li>"Eating to lose weight doesn't have to taste like cardboard — that's the biggest myth I fight."</li></ul></div>
+          <div class="acc-block"><span class="lbl">Producer Notes</span><p>Myth-busting clips travel far. Get clean, standalone soundbites that work without setup.</p></div>
+        </div></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-num">06</span><span class="acc-title">The Framework — Practical Advice</span><span class="acc-icon"></span></button>
+        <div class="acc-panel"><div class="acc-inner">
+          <div class="acc-block"><span class="lbl">Purpose</span><p class="acc-purpose">Give a usable win that proves the diagnosis is real and the fixes are reachable.</p></div>
+          <div class="acc-block"><span class="lbl">Primary Question</span><p class="q-primary">"If someone listening is stuck right now and can't hire you tomorrow — what's the first thing they should check this week?"</p></div>
+          <div class="acc-block"><span class="lbl">Follow-Up Questions</span><ul><li>How does someone know if they actually trained hard enough today?</li><li>What's the simplest nutrition fix that doesn't require weighing everything?</li></ul></div>
+          <div class="acc-block"><span class="lbl">Story Opportunities</span><ul><li>The hand-portion method, or the hidden-calories-in-a-"healthy"-meal insight.</li></ul></div>
+          <div class="acc-block"><span class="lbl">Clip Opportunities</span><ul><li>A quotable rule of thumb — "You don't need to weigh food. You need to see portions."</li></ul></div>
+          <div class="acc-block"><span class="lbl">Producer Notes</span><p>Push for something genuinely actionable. A real takeaway here is what earns the diagnostic-call click later.</p></div>
+        </div></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-num">07</span><span class="acc-title">The Success Stories</span><span class="acc-icon"></span></button>
+        <div class="acc-panel"><div class="acc-inner">
+          <div class="acc-block"><span class="lbl">Purpose</span><p class="acc-purpose">Prove the method with a concrete transformation and its emotional turn.</p></div>
+          <div class="acc-block"><span class="lbl">Primary Question</span><p class="q-primary">"Tell me about Joey. She was lifting five days a week, doing the cardio — and still couldn't get the body she wanted. What happened?"</p></div>
+          <div class="acc-block"><span class="lbl">Follow-Up Questions</span><ul><li>What specific thing did you change that everyone else had missed?</li><li>What shifted for her emotionally once results finally showed?</li></ul></div>
+          <div class="acc-block"><span class="lbl">Story Opportunities</span><ul><li>The full Joey arc — 25 lbs down by fixing tension and intensity, foods she liked, prioritized recovery.</li></ul></div>
+          <div class="acc-block"><span class="lbl">Clip Opportunities</span><ul><li>"She was doing everything right. We didn't add more — we fixed where the work was going."</li></ul></div>
+          <div class="acc-block"><span class="lbl">Producer Notes</span><p>Get the emotional beat, not just the numbers. If he rushes the feelings, pull him back: "What did that do for <em>her</em>?"</p></div>
+        </div></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-num">08</span><span class="acc-title">The Future Vision — Offer Positioning</span><span class="acc-icon"></span></button>
+        <div class="acc-panel"><div class="acc-inner">
+          <div class="acc-block"><span class="lbl">Purpose</span><p class="acc-purpose">Introduce the offer as the natural next step — diagnosis, not pitch.</p></div>
+          <div class="acc-block"><span class="lbl">Primary Question</span><p class="q-primary">"For the woman thinking 'okay, I need to know which one of these is <em>my</em> problem' — what does working with you actually look like?"</p></div>
+          <div class="acc-block"><span class="lbl">Follow-Up Questions</span><ul><li>How is this different from the trainer at her gym or the meal-prep service she tried?</li><li>Who is this genuinely <em>not</em> for?</li></ul></div>
+          <div class="acc-block"><span class="lbl">Story Opportunities</span><ul><li>How he diagnoses the broken pillar first, then builds around the client's real schedule and capabilities.</li></ul></div>
+          <div class="acc-block"><span class="lbl">Clip Opportunities</span><ul><li>"I don't give you more to do. I find what's broken and fix it."</li></ul></div>
+          <div class="acc-block"><span class="lbl">Producer Notes</span><p>This is the CTA segment. Cue the transition (see CTA Placement below) so the offer arrives after value, never before it.</p></div>
+        </div></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="acc-num">09</span><span class="acc-title">The Final Message — Closing Lesson</span><span class="acc-icon"></span></button>
+        <div class="acc-panel"><div class="acc-inner">
+          <div class="acc-block"><span class="lbl">Purpose</span><p class="acc-purpose">Land the core message and leave her with agency, not just information.</p></div>
+          <div class="acc-block"><span class="lbl">Primary Question</span><p class="q-primary">"If a woman takes one thing from this whole conversation, what do you want her to walk away believing?"</p></div>
+          <div class="acc-block"><span class="lbl">Follow-Up Questions</span><ul><li>What do you want her to stop blaming herself for?</li><li>What becomes possible once the physical stuff clicks?</li></ul></div>
+          <div class="acc-block"><span class="lbl">Story Opportunities</span><ul><li>The bigger transformation — confidence, character, the belief that she can overcome anything with the right guidance.</li></ul></div>
+          <div class="acc-block"><span class="lbl">Clip Opportunities</span><ul><li>"Your hard work was never wasted. It was just pointed at the wrong thing."</li></ul></div>
+          <div class="acc-block"><span class="lbl">Producer Notes</span><p>This closing line is a prime trailer and pinned-post candidate. Get two or three clean takes of it.</p></div>
+        </div></div>
+      </div>
+
+    </div>
+
+    <div class="reveal" style="margin-top:clamp(36px,4vw,48px);background:var(--card);border:1px solid var(--border);border-left:2px solid var(--copper);padding:clamp(26px,3.4vw,40px);">
+      <span class="block-label">CTA Placement — Exact Transition</span>
+      <p class="block-body" style="margin-bottom:14px;">The offer belongs at the entry to Segment 08, after value has been delivered. Suggested host cue:</p>
+      <p class="q-primary" style="border-left-color:var(--copper);">"Okay — you've just walked everyone through the four places this breaks. The obvious next question every woman listening has is: <em>which one is mine?</em> For someone who wants to actually find out instead of guessing — what's the best first step?"</p>
+      <p class="block-body" style="margin-top:14px;">This hands Christian the cue to introduce the <strong>Plateau Diagnostic</strong> as a diagnosis, not a sale — driving to the call or quiz, never directly to a paid program. Authority-first, consistent with an 80/20 value-to-offer ratio.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- ================= CLIP TARGETS ================= -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">08</span> Clip Opportunity Targets</div>
+    <h2 class="section-title reveal">What We're<br>Hunting For</h2>
+    <p class="lead reveal">Every session is recorded with the edit in mind. These are the moments our team actively listens for — each one feeds a different lever of authority growth.</p>
+    <div class="clip-grid">
+      <div class="clip-cat reveal">
+        <h3>Emotional Moments</h3>
+        <span class="why">Emotion is what makes a clip shareable and a coach memorable.</span>
+        <ul><li>The lowest point — frustration of trying everything</li><li>The turning point — when it finally clicked</li><li>Breakthrough moments in client stories</li><li>His own personal struggle with food</li></ul>
+      </div>
+      <div class="clip-cat reveal">
+        <h3>Controversial Opinions</h3>
+        <span class="why">A clear contrarian stance is what separates an authority from a commentator.</span>
+        <ul><li>Industry myths ("healthy food tastes bad")</li><li>Contrarian viewpoints (tension over heavy lifting)</li><li>Strong beliefs (reps don't build muscle, effort does)</li></ul>
+      </div>
+      <div class="clip-cat reveal">
+        <h3>Teaching Moments</h3>
+        <span class="why">Teaching clips prove competence and earn the save and the share.</span>
+        <ul><li>The four-pillar diagnosis framework</li><li>The hand-portion method</li><li>How to know you trained hard enough</li></ul>
+      </div>
+      <div class="clip-cat reveal">
+        <h3>Identity Moments</h3>
+        <span class="why">Identity clips build the brand behind the advice — why people follow <em>him.</em></span>
+        <ul><li>His coaching philosophy</li><li>Core belief: meet you where you are</li><li>What drives him — impact, family, legacy</li></ul>
+      </div>
+      <div class="clip-cat reveal">
+        <h3>Client Stories</h3>
+        <span class="why">Proof converts. Real results turn a listener into a lead.</span>
+        <ul><li>Joey's 25-lb transformation</li><li>The K-pop cardio client win</li><li>Memorable before-and-after examples</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- ================= CONTENT EXPANSION ================= -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">09</span> Content Expansion Map</div>
+    <h2 class="section-title reveal">One Session,<br>Ten Channels</h2>
+    <p class="lead reveal">A single recording is the raw material for an entire authority ecosystem. Here's how one episode multiplies.</p>
+    <div class="expansion-grid">
+      <div class="exp-tile reveal"><span class="n">01</span><h4>Reels</h4><p>8–12 vertical clips from the contrarian and teaching beats.</p></div>
+      <div class="exp-tile reveal"><span class="n">02</span><h4>Shorts</h4><p>YouTube &amp; TikTok cuts of the strongest soundbites.</p></div>
+      <div class="exp-tile reveal"><span class="n">03</span><h4>YouTube</h4><p>Full episode + chaptered long-form for search.</p></div>
+      <div class="exp-tile reveal"><span class="n">04</span><h4>Blog Articles</h4><p>SEO posts on plateaus, protein, pain-free training.</p></div>
+      <div class="exp-tile reveal"><span class="n">05</span><h4>Emails</h4><p>Nurture sequence built around the four pillars.</p></div>
+      <div class="exp-tile reveal"><span class="n">06</span><h4>LinkedIn</h4><p>Authority posts foregrounding credentials &amp; method.</p></div>
+      <div class="exp-tile reveal"><span class="n">07</span><h4>Lead Magnets</h4><p>The Plateau Diagnosis &amp; No-Weighing Plate.</p></div>
+      <div class="exp-tile reveal"><span class="n">08</span><h4>Landing Pages</h4><p>Diagnostic-call page anchored to the episode.</p></div>
+      <div class="exp-tile reveal"><span class="n">09</span><h4>Ad Creatives</h4><p>Hook-driven paid clips for qualified lead gen.</p></div>
+      <div class="exp-tile reveal"><span class="n">10</span><h4>Sales Assets</h4><p>Soundbites &amp; proof for the onboarding flow.</p></div>
+    </div>
+
+    <div class="eyebrow reveal" style="margin-top:clamp(48px,6vw,68px);"><span class="sec-num">▸</span> Primary Content Extraction Priorities</div>
+    <div class="priority-list reveal">
+      <div class="pri"><div class="pri-rank">01</div><div><div class="pri-name">Emotional Story Clips</div><div class="pri-desc">Highest reach and shareability — the Joey arc and his own struggle.</div></div></div>
+      <div class="pri"><div class="pri-rank">02</div><div><div class="pri-name">Identity Clips</div><div class="pri-desc">Build the following behind the brand — philosophy and "why."</div></div></div>
+      <div class="pri"><div class="pri-rank">03</div><div><div class="pri-name">Teaching Clips</div><div class="pri-desc">Earn saves and prove competence — the four-pillar framework.</div></div></div>
+      <div class="pri"><div class="pri-rank">04</div><div><div class="pri-name">Myth-Busting Clips</div><div class="pri-desc">Spark engagement and differentiate — the contrarian beats.</div></div></div>
+      <div class="pri"><div class="pri-rank">05</div><div><div class="pri-name">CTA Clips</div><div class="pri-desc">Convert warmed audiences — the diagnostic-call invitation.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- ================= FLYWHEEL ================= -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">10</span> The Authority Flywheel</div>
+    <h2 class="section-title reveal">A Self-Reinforcing<br>Engine</h2>
+    <div class="flywheel-wrap">
+      <div class="flywheel reveal">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="78" fill="none" stroke="#1E1E1E" stroke-width="1"/>
+          <circle cx="100" cy="100" r="78" fill="none" stroke="#BB725A" stroke-width="1.5" stroke-dasharray="367" stroke-dashoffset="92" stroke-linecap="round" transform="rotate(-90 100 100)" opacity="0.75"/>
+          <polygon points="100,16 96,26 104,26" fill="#BB725A"/>
+          <circle cx="100" cy="100" r="46" fill="none" stroke="#2A2A2A" stroke-width="1"/>
+        </svg>
+        <div class="fw-hub"><span class="bebas">Authority<br>Compounds</span><span class="sub">Every Turn</span></div>
+      </div>
+      <div class="reveal">
+        <ol class="fw-stages">
+          <li><strong>Podcast Recording</strong></li>
+          <li><strong>Content Ecosystem</strong></li>
+          <li><strong>Audience Growth</strong></li>
+          <li><strong>Trust Building</strong></li>
+          <li><strong>Lead Generation</strong></li>
+          <li><strong>Client Success Stories</strong></li>
+          <li><strong>New Podcast Content</strong></li>
+          <li><strong>Authority Compounds</strong></li>
+        </ol>
+      </div>
+    </div>
+    <div class="fw-note reveal">
+      <p class="serif">The goal is not simply to create content. The goal is to build a self-reinforcing authority engine where every episode creates the inputs for the next stage of growth.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- ================= ROADMAP ================= -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">11</span> Authority Growth Roadmap</div>
+    <h2 class="section-title reveal">Episode One<br>To Episode Six</h2>
+    <div class="roadmap">
+      <div class="rm-ep reveal">
+        <div class="rm-num"><small>EP</small>01</div>
+        <div>
+          <h3>Doing Everything Right and Still Stuck</h3>
+          <div class="rm-attrs">
+            <div class="rm-attr"><span class="lbl">Strategic Purpose</span><p>Capture the audience at peak frustration; establish the diagnostician position.</p></div>
+            <div class="rm-attr"><span class="lbl">Core Theme</span><p>The plateau is diagnosable, not a personal failing.</p></div>
+            <div class="rm-attr"><span class="lbl">Authority Objective</span><p>Own the "experienced but stuck" niche out loud.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="rm-ep reveal">
+        <div class="rm-num"><small>EP</small>02</div>
+        <div>
+          <h3>Strength vs. Shape</h3>
+          <div class="rm-attrs">
+            <div class="rm-attr"><span class="lbl">Strategic Purpose</span><p>Separate him from the dominant "lift heavy" world.</p></div>
+            <div class="rm-attr"><span class="lbl">Core Theme</span><p>Tension and tempo build the body, not ego lifting.</p></div>
+            <div class="rm-attr"><span class="lbl">Authority Objective</span><p>Cement his signature point of view.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="rm-ep reveal">
+        <div class="rm-num"><small>EP</small>03</div>
+        <div>
+          <h3>Food Freedom</h3>
+          <div class="rm-attrs">
+            <div class="rm-attr"><span class="lbl">Strategic Purpose</span><p>Humanize the brand through his own transformation.</p></div>
+            <div class="rm-attr"><span class="lbl">Core Theme</span><p>Lean living that still tastes good.</p></div>
+            <div class="rm-attr"><span class="lbl">Authority Objective</span><p>Win the food-loving prospect from restrictive-diet voices.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="rm-ep reveal">
+        <div class="rm-num"><small>EP</small>04</div>
+        <div>
+          <h3>Stronger at 55 Than 25</h3>
+          <div class="rm-attrs">
+            <div class="rm-attr"><span class="lbl">Strategic Purpose</span><p>Anchor to the demographic's deepest desire and life stage.</p></div>
+            <div class="rm-attr"><span class="lbl">Core Theme</span><p>Training for longevity, not just looks.</p></div>
+            <div class="rm-attr"><span class="lbl">Authority Objective</span><p>Broaden authority beyond fat loss into capability.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="rm-ep reveal">
+        <div class="rm-num"><small>EP</small>05</div>
+        <div>
+          <h3>The Four Pillars</h3>
+          <div class="rm-attrs">
+            <div class="rm-attr"><span class="lbl">Strategic Purpose</span><p>Showcase the full diagnostic framework in depth.</p></div>
+            <div class="rm-attr"><span class="lbl">Core Theme</span><p>Is it training, nutrition, recovery, or intensity?</p></div>
+            <div class="rm-attr"><span class="lbl">Authority Objective</span><p>Demonstrate the expertise that justifies premium pricing.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="rm-ep reveal">
+        <div class="rm-num"><small>EP</small>06</div>
+        <div>
+          <h3>Real Transformations</h3>
+          <div class="rm-attrs">
+            <div class="rm-attr"><span class="lbl">Strategic Purpose</span><p>Convert listeners into leads with concrete proof.</p></div>
+            <div class="rm-attr"><span class="lbl">Core Theme</span><p>K-pop cardio, hand portions, plans that stick.</p></div>
+            <div class="rm-attr"><span class="lbl">Authority Objective</span><p>Validate the sustainable approach through results.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- ================= PRODUCTION DAY PREP ================= -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">12</span> Production Day Preparation</div>
+    <h2 class="section-title reveal">Walk In<br>Ready</h2>
+    <p class="lead reveal">You don't need a script. You need to show up as yourself — we handle the rest. Here's how to make it effortless.</p>
+    <div class="prep-grid">
+      <div class="card reveal"><div class="micro">Mindset</div><h3>Be The Coach</h3><p>You're not performing — you're doing what you already do every day: explaining why someone's stuck and how to fix it. Talk to one woman, not an audience.</p></div>
+      <div class="card reveal"><div class="micro">Wardrobe</div><h3>Clean &amp; Solid</h3><p>Wear what you'd wear to coach a premium client. Solid colors, minimal logos, nothing busy on camera. Look like the expert you are.</p></div>
+      <div class="card reveal"><div class="micro">Expectations</div><h3>A Conversation</h3><p>This is a guided conversation, not an interview to ace. There are no wrong answers — tangents and stories are exactly what we want.</p></div>
+      <div class="card reveal"><div class="micro">Recording Environment</div><h3>Calm &amp; Controlled</h3><p>We manage audio, lighting, and framing. Come rested, hydrated, and unhurried — block buffer time on either side of the session.</p></div>
+      <div class="card reveal"><div class="micro">Best Practices</div><h3>Tell The Stories</h3><p>When a client example comes to mind, follow it. Use names and specifics. The more concrete you are, the more powerful the clips.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- ================= DELIVERABLES ================= -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">13</span> Included Deliverables</div>
+    <h2 class="section-title reveal">What You<br>Receive</h2>
+    <div class="deliv-grid">
+      <div class="card reveal"><div class="micro">Podcast Deliverables</div><h3>The Episode</h3><p>Fully produced long-form episode, color-graded video, mastered audio, chaptered YouTube upload, and show-notes copy.</p></div>
+      <div class="card reveal"><div class="micro">Content Deliverables</div><h3>The Ecosystem</h3><p>Short-form reels and shorts, SEO blog articles, email sequence drafts, LinkedIn posts, and ad-ready hook clips.</p></div>
+      <div class="card reveal"><div class="micro">Strategic Deliverables</div><h3>The Assets</h3><p>This Authority Blueprint, the lead-magnet concepts, the diagnostic-call CTA framework, and the six-episode growth roadmap.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- ================= NEXT STEPS ================= -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">14</span> Next Steps</div>
+    <h2 class="section-title reveal">Three Moves<br>From Here</h2>
+    <div class="steps">
+      <div class="step reveal"><span class="s-n">01</span><h3>Approve The Direction</h3><p>Confirm the Episode One angle and your preferred title option so we can lock the recording framework.</p></div>
+      <div class="step reveal"><span class="s-n">02</span><h3>Book The Session</h3><p>Schedule your production day. Review the conversation framework once — no memorization needed.</p></div>
+      <div class="step reveal"><span class="s-n">03</span><h3>Record &amp; Multiply</h3><p>Show up and tell your stories. We turn one session into your complete authority ecosystem.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="lockup" style="justify-content:center;">
+      <div class="lockup-mark"><span></span><span></span><span></span><span></span></div>
+      <div class="lockup-name">Daily Grind Media</div>
+    </div>
+    <div class="footer-mark">Daily Grind Media</div>
+    <div class="footer-tag">Stay On That Daily Grind</div>
+    <div class="footer-meta">Podcast Authority Blueprint &nbsp;·&nbsp; Christian Bautista / Peak Pursuit Company &nbsp;·&nbsp; June 2026</div>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  (function(){
+    var els=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      });
+    },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){io.observe(e);});
+  })();
+
+  // Accordion
+  (function(){
+    var heads=document.querySelectorAll('.acc-head');
+    heads.forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var item=btn.parentElement;
+        var panel=item.querySelector('.acc-panel');
+        var isOpen=item.classList.contains('open');
+        if(isOpen){
+          item.classList.remove('open');
+          btn.setAttribute('aria-expanded','false');
+          panel.style.maxHeight=null;
+        }else{
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded','true');
+          panel.style.maxHeight=panel.scrollHeight+'px';
+        }
+      });
+    });
+    // Recalculate open panel height on resize
+    window.addEventListener('resize',function(){
+      document.querySelectorAll('.acc-item.open .acc-panel').forEach(function(p){
+        p.style.maxHeight=p.scrollHeight+'px';
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
